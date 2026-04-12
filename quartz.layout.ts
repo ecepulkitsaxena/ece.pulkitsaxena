@@ -38,7 +38,11 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    //Component.Explorer(),
+    Component.Explorer({
+    filterFn: (node) =>
+      node.slug !== "index" && node.slug !== "/",
+  }),
   ],
   right: [
     Component.DesktopOnly(Component.TableOfContents()),
@@ -61,7 +65,11 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    //Component.Explorer(),
+    Component.Explorer({
+    filterFn: (node) =>
+      node.slug !== "index" && node.slug !== "/",
+  }),
   ],
   right: [],
 }
